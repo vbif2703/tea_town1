@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#071c17">
+<meta name="description" content="Чайный таун — {{COUNT}} позиций: церемонии, чай на дом, посуда, выпечка, сладости, сухофрукты, орехи, закуски и сыры. Заказ, оплата и чек онлайн.">
+<title>{{TITLE}} — меню, {{COUNT}} позиций</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b2a24'/%3E%3Cpath d='M8 22h20a10 10 0 0 1-20 0z' fill='%23a8d24a'/%3E%3Cpath d='M28 24h4a5 5 0 0 1 0 10h-3' stroke='%23f2a93b' stroke-width='2.4' fill='none'/%3E%3Crect x='6' y='34' width='26' height='3' rx='1.5' fill='%23d2603a'/%3E%3C/svg%3E">
+{{FONTS}}
+{{PRELOAD}}
+<style>{{CSS}}</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+      <path d="M8 22h20a10 10 0 0 1-20 0z" fill="var(--matcha)"/>
+      <path d="M28 24h4a5 5 0 0 1 0 10h-3" stroke="var(--amber)" stroke-width="2.4" fill="none"/>
+      <path d="M14 14c0-4 6-4 6-8M22 14c0-4 6-4 6-8" stroke="var(--porcelain)" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/>
+      <rect x="6" y="34" width="26" height="3" rx="1.5" fill="var(--terra)"/>
+    </svg>
+    <span><b>Чайный таун</b><i>меню заведения</i></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Разделы меню"></nav>
+  <div class="nav-actions">
+    <button class="ghost" id="themeBtn" type="button" aria-pressed="false">Фарфор</button>
+    <button class="ghost" id="adminBtn" type="button">Админ</button>
+    <button class="ghost" id="accountBtn" type="button">Войти</button>
+    <button class="balance-chip" id="balanceChip" type="button" hidden><span>Баланс</span><b id="balanceValue">0 ₽</b></button>
+    <button class="cart-btn" id="cartBtn" type="button">Заказ <span class="badge" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Санкт-Петербург · 10:00 — 23:00</p>
+      <h1>Чай, который<br><em>заваривают при вас</em></h1>
+      <p class="lede">{{COUNT}} позиций в {{SECTION_COUNT}} разделах и {{HALL_COUNT}} залов для церемоний. Заведите аккаунт, пополните баланс и оплачивайте заказ в один клик — чек придёт сразу.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#menu">Смотреть меню</a>
+        <button class="ghost" id="surprise" type="button">Собрать сет наугад</button>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>{{COUNT}}</dt><dd>позиций в меню</dd></div>
+        <div><dt>{{SECTION_COUNT}}</dt><dd>разделов</dd></div>
+        <div><dt>{{HALL_COUNT}}</dt><dd>залов</dd></div>
+        <div><dt id="photoStat">—</dt><dd>фото из сети</dd></div>
+      </dl>
+    </div>
+    <div class="hero-art">
+      {{HERO}}
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Настройки меню">
+    <div class="ctl"><label for="q">Поиск</label><input id="q" type="search" placeholder="улун, чизкейк, матча, сыр…" autocomplete="off"></div>
+    <div class="ctl"><label for="sort">Сортировка</label>
+      <select id="sort">
+        <option value="default">по разделам</option>
+        <option value="price-asc">цена ↑</option>
+        <option value="price-desc">цена ↓</option>
+        <option value="time">быстрее готовятся</option>
+        <option value="name">по алфавиту</option>
+      </select>
+    </div>
+    <div class="ctl"><label for="price">Цена до <output id="priceOut">{{MAX_PRICE}} ₽</output></label>
+      <input id="price" type="range" min="{{MIN_PRICE}}" max="{{MAX_PRICE}}" step="10" value="{{MAX_PRICE}}"></div>
+    <div class="ctl"><label for="density">Размер карточек <output id="densityOut">280</output></label>
+      <input id="density" type="range" min="200" max="420" step="10" value="280"></div>
+    <div class="ctl switch"><label for="stock">Только в наличии</label><input id="stock" type="checkbox"></div>
+    <div class="ctl switch"><label for="listView">Списком</label><input id="listView" type="checkbox"></div>
+    <div class="ctl buttons"><button class="ghost" id="resetBtn" type="button">Сбросить</button><span class="counter" id="counter">{{COUNT}} позиций</span></div>
+    <div class="chips" id="chips" aria-label="Категории"></div>
+  </section>
+
+  <div id="menu" class="menu"></div>
+  <noscript><div class="empty">Для фильтров, оплаты и заказа включите JavaScript.</div></noscript>
+
+  <section class="halls">
+    <header class="section-head"><h2>Залы для церемоний</h2><span class="rule"></span>
+      <p>Церемонию бронируют на компанию: цена указана за гостя, зал занят на всю длительность.</p></header>
+    <div class="hall-grid" id="hallGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <p><b>Чайный таун</b> · меню собрано Python-скриптом <code>run.py</code></p>
+    <p id="buildInfo"></p>
+  </footer>
+</main>
+
+<aside class="tray" id="tray" aria-label="Ваш заказ" aria-hidden="true">
+  <header><h2>Ваш заказ</h2><button class="icon" id="trayClose" type="button" aria-label="Закрыть">×</button></header>
+  <div class="tray-body" id="trayBody"></div>
+  <footer>
+    <div class="sum"><span>Итого</span><b id="trayTotal">0 ₽</b></div>
+    <p class="tray-note" id="trayNote"></p>
+    <button class="primary wide" id="checkout" type="button">Перейти к оплате</button>
+    <button class="ghost wide" id="clearCart" type="button">Очистить заказ</button>
+  </footer>
+</aside>
+
+<aside class="admin account" id="account" aria-label="Личный кабинет" aria-hidden="true">
+  <header><h2 id="accountTitle">Личный кабинет</h2>
+    <div class="admin-head-actions"><button class="ghost" id="accountLogout" type="button">Выйти</button>
+      <button class="icon" id="accountClose" type="button" aria-label="Закрыть">×</button></div></header>
+  <div class="admin-body" id="accountBody"></div>
+</aside>
+
+<aside class="admin" id="admin" aria-label="Панель администратора" aria-hidden="true">
+  <header><h2>Панель администратора</h2>
+    <div class="admin-head-actions"><button class="ghost" id="adminLogout" type="button">Выйти</button>
+      <button class="icon" id="adminClose" type="button" aria-label="Закрыть">×</button></div></header>
+  <div class="tabs" id="adminTabs">
+    <button type="button" data-tab="orders" class="on">Заказы</button>
+    <button type="button" data-tab="guests">Гости</button>
+    <button type="button" data-tab="stock">Склад</button>
+    <button type="button" data-tab="buy">Закупки</button>
+    <button type="button" data-tab="menu">Меню</button>
+    <button type="button" data-tab="stats">Итоги</button>
+  </div>
+  <div class="admin-body" id="adminBody"></div>
+</aside>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="modal" id="auth" hidden role="dialog" aria-modal="true" aria-label="Аккаунт гостя">
+  <div class="modal-card login-card">
+    <header><h2 id="authTitle">Вход гостя</h2><button class="icon" id="authClose" type="button" aria-label="Закрыть">×</button></header>
+    <div class="tabs auth-tabs" id="authTabs">
+      <button type="button" data-auth="login" class="on">Вход</button>
+      <button type="button" data-auth="register">Регистрация</button>
+    </div>
+    <label class="fld"><span>Логин</span><input id="authUser" type="text" autocomplete="username" placeholder="например, Kecha"></label>
+    <label class="fld"><span>Пароль</span><input id="authPass" type="password" autocomplete="current-password"></label>
+    <label class="fld" id="authRepeatWrap" hidden><span>Повторите пароль</span><input id="authRepeat" type="password" autocomplete="new-password"></label>
+    <p class="login-error" id="authError" hidden></p>
+    <div class="modal-actions">
+      <button class="primary" id="authSubmit" type="button">Войти</button>
+      <button class="ghost" id="authCancel" type="button">Отмена</button>
+    </div>
+    <p class="hint">Демо-аккаунт: <code>Kecha</code> / <code>6767</code> (баланс 1 750 ₽). Новый аккаунт создаётся с нулевым балансом.</p>
+  </div>
+</div>
+
+<div class="modal" id="pay" hidden role="dialog" aria-modal="true" aria-label="Оплата">
+  <div class="modal-card pay-card">
+    <header><h2 id="payTitle">Оплата</h2><button class="icon" id="payClose" type="button" aria-label="Закрыть">×</button></header>
+    <div class="pay-sum"><span id="payLabel">К оплате</span><b id="paySum">0 ₽</b></div>
+    <div class="pay-methods" id="payMethods"></div>
+    <div id="payBody"></div>
+    <p class="login-error" id="payError" hidden></p>
+    <div class="pay-steps" id="paySteps" hidden>
+      <span data-step="0">Связь с банком</span><span data-step="1">Подтверждение</span><span data-step="2">Готово</span>
+    </div>
+    <div class="modal-actions">
+      <button class="primary" id="paySubmit" type="button">Оплатить</button>
+      <button class="ghost" id="payCancel" type="button">Отмена</button>
+    </div>
+    <p class="hint">Демо-оплата: карта <code>4242 4242 4242 4242</code>, срок любой будущий, CVC любые 3 цифры.</p>
+  </div>
+</div>
+
+<div class="modal" id="login" hidden role="dialog" aria-modal="true" aria-label="Вход администратора">
+  <div class="modal-card login-card">
+    <header><h2>Вход администратора</h2><button class="icon" id="loginClose" type="button" aria-label="Закрыть">×</button></header>
+    <label class="fld"><span>Логин</span><input id="loginUser" type="text" autocomplete="username" value="Admin"></label>
+    <label class="fld"><span>Пароль</span><input id="loginPass" type="password" autocomplete="current-password"></label>
+    <p class="login-error" id="loginError" hidden></p>
+    <div class="modal-actions"><button class="primary" id="loginSubmit" type="button">Войти</button>
+      <button class="ghost" id="loginCancel" type="button">Отмена</button></div>
+    <p class="hint">Пароль по умолчанию <code>tea2026</code>, меняется в <code>admin.py</code>.</p>
+  </div>
+</div>
+
+<div class="modal" id="receipt" hidden role="dialog" aria-modal="true" aria-label="Чек">
+  <div class="modal-card">
+    <header><h2>Чек оплачен</h2><button class="icon" id="receiptClose" type="button" aria-label="Закрыть">×</button></header>
+    <pre id="receiptText"></pre>
+    <div class="modal-actions"><button class="primary" id="downloadReceipt" type="button">Скачать .txt</button>
+      <button class="ghost" id="printReceipt" type="button">Печать</button></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>const DATA = {{DATA}};</script>
+<script>{{JS}}</script>
+</body>
+</html>

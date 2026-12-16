@@ -1,0 +1,50 @@
+.balance-chip{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;cursor:pointer;border-radius:14px;padding:6px 14px;border:1px solid rgba(168,210,74,.45);background:linear-gradient(120deg,rgba(168,210,74,.18),rgba(242,169,59,.18));transition:transform .16s,box-shadow .2s}
+.balance-chip:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(168,210,74,.22)}
+.balance-chip span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.balance-chip b{font-family:var(--display);font-size:18px;color:var(--matcha)}
+.tray-note{margin:0;font-size:12px;color:var(--muted)}
+.tray-note b{color:var(--amber)}
+.auth-tabs{padding:0 0 14px;border:0}
+.wallet{border:1px solid var(--line);border-radius:20px;padding:18px;background:linear-gradient(140deg,rgba(168,210,74,.16),rgba(210,96,58,.14));position:relative;overflow:hidden}
+.wallet::after{content:"";position:absolute;inset:auto -20% -70% auto;width:220px;height:220px;border-radius:50%;background:var(--jade-600);opacity:.35;filter:blur(30px)}
+.wallet span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wallet b{display:block;font-family:var(--display);font-size:44px;color:var(--matcha);line-height:1.1}
+.wallet small{color:var(--muted);font-size:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.presets button{cursor:pointer;border-radius:99px;padding:9px 16px;border:1px solid var(--line);background:var(--surface);font-weight:700;transition:.18s}
+.presets button:hover{border-color:var(--matcha);transform:translateY(-2px)}
+.presets button.on{background:var(--amber);color:#082019;border-color:transparent}
+.pay-card{width:min(520px,100%)}
+.pay-sum{display:flex;justify-content:space-between;align-items:baseline;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.pay-sum b{font-family:var(--display);font-size:32px;color:var(--amber)}
+.pay-methods{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
+.pay-methods button{cursor:pointer;text-align:left;border-radius:14px;padding:11px 13px;border:1px solid var(--line);background:var(--surface);transition:.18s}
+.pay-methods button:hover{border-color:var(--matcha)}
+.pay-methods button.on{border-color:var(--matcha);background:linear-gradient(120deg,rgba(168,210,74,.2),rgba(242,169,59,.14))}
+.pay-methods b{display:block;font-size:14px}
+.pay-methods small{color:var(--muted);font-size:11px}
+.card-form{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.card-form .wide{grid-column:1/-1}
+.card-form label{display:flex;flex-direction:column;gap:5px}
+.card-form span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card-form input{background:var(--jade-800);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em}
+[data-theme="porcelain"] .card-form input{background:#fff}
+.card-form input.bad{border-color:var(--danger)}
+.pay-info{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.pay-info b{color:var(--text)}
+.pay-info.warn{border-color:rgba(228,87,46,.5)}
+.pay-info.warn b{color:var(--danger)}
+.qr-wrap{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px}
+.qr-wrap svg{width:132px;height:132px;border-radius:10px;background:#f3e9da;padding:6px;flex:0 0 auto}
+.qr-wrap p{margin:0;font-size:13px;color:var(--muted)}
+.pay-steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.pay-steps span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--muted)}
+.pay-steps span.on{background:var(--matcha);color:#082019;border-color:transparent;font-weight:700}
+.pay-steps span.done{color:var(--success);border-color:rgba(111,207,151,.5)}
+.tx{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface)}
+.tx b{font-family:var(--display);font-size:16px;display:block}
+.tx small{color:var(--muted);font-size:12px}
+.tx .plus{color:var(--success);font-weight:800}
+.tx .minus{color:var(--amber);font-weight:800}
+.account-section{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+@media (max-width:900px){.card-form{grid-template-columns:1fr}.balance-chip b{font-size:16px}.qr-wrap{flex-direction:column;align-items:flex-start}}
